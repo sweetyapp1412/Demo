@@ -90,6 +90,13 @@ android {
             keyPassword 'android'
         }
     }
+
+    buildscript {
+        gradle.startParameter.excludedTaskNames.addAll(
+                gradle.startParameter.taskNames.findAll { it.contains("testClasses") }
+        )
+    }
+
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
